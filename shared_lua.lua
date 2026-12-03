@@ -8566,10 +8566,12 @@ function consolidate_lua_03_t( passedt )
 --
 -- First "crossing:markings", processed in the negative, with "troll" values
 -- ----------------------------------------------------------------------------
-         if (( passedt["crossing:markings"] ~= nil       ) and
-             ( passedt["crossing:markings"] ~= ""        ) and
-             ( passedt["crossing:markings"] ~= "no"      ) and
-             ( passedt["crossing:markings"] ~= "surface" )) then
+         if ((  passedt["crossing:markings"] ~= nil       ) and
+             (  passedt["crossing:markings"] ~= ""        ) and
+             (  passedt["crossing:markings"] ~= "no"      ) and
+             (  passedt["crossing:markings"] ~= "surface" ) and
+             (( passedt.barrier              == nil      )  or
+              ( passedt.barrier              == ""       ))) then
             passedt.highway = "crossing"
          else
 -- ----------------------------------------------------------------------------
@@ -8589,11 +8591,15 @@ function consolidate_lua_03_t( passedt )
                else
 -- ----------------------------------------------------------------------------
 -- Next, "crossing:signals", in the negative, with "troll" or "irrelevant" values
+-- Alas, "crossing=signals" is somethings used on kerb nodes with "barrier", so
+-- that does not count here.
 -- ----------------------------------------------------------------------------
-	          if (( passedt["crossing:signals"] ~= nil       ) and
-                      ( passedt["crossing:signals"] ~= ""        ) and
-                      ( passedt["crossing:signals"] ~= "no"      ) and
-                      ( passedt["crossing:signals"] ~= "separate" )) then
+	          if ((  passedt["crossing:signals"] ~= nil        )  and
+                      (  passedt["crossing:signals"] ~= ""         )  and
+                      (  passedt["crossing:signals"] ~= "no"       )  and
+                      (  passedt["crossing:signals"] ~= "separate" )  and
+                      (( passedt.barrier             == nil       )   or
+                       ( passedt.barrier             == ""        ))) then
                      passedt.highway = "crossing"
                   else
 -- ----------------------------------------------------------------------------
@@ -8608,9 +8614,18 @@ function consolidate_lua_03_t( passedt )
 -- After that we're into the long tail of random lifecycle tags, all ignored.
 -- Next; what tags with a crossing tag (but not on their own) 
 -- should we consider?
+-- The inclusion of "crossing:markings" and "crossing:signals" here 
+-- anticipates the removal of "crossing" following the "approval" of
+-- https://wiki.openstreetmap.org/wiki/Proposal:Highway_crossing_cleanup
 -- ----------------------------------------------------------------------------
                      if (((  passedt.crossing        == "unmarked"     )  or 
-                          (  passedt.crossing        == "uncontrolled" )) and
+                          (  passedt.crossing        == "uncontrolled" )  or
+                          (((( passedt["crossing:markings"]  ~= nil )     and
+                             ( passedt["crossing:markings"]  ~= ""  ))    or
+                            (( passedt["crossing:signals"]   ~= nil )     and
+                             ( passedt["crossing:signals"]   ~= ""  )))   and
+                           ((  passedt.barrier             == nil    )    or
+                            (  passedt.barrier             == ""     )))) and
                          ((( passedt.tactile_paving  ~= nil           )   and
                            ( passedt.tactile_paving  ~= ""            )   and
                            ( passedt.tactile_paving  ~= "no"          ))  or
