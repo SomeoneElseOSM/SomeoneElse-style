@@ -8603,7 +8603,6 @@ function consolidate_lua_03_t( passedt )
 	          if ((  passedt["crossing:signals"] ~= nil        )  and
                       (  passedt["crossing:signals"] ~= ""         )  and
                       (  passedt["crossing:signals"] ~= "no"       )  and
-                      (  passedt["crossing:signals"] ~= "separate" )  and
                       (( passedt.barrier             == nil       )   or
                        ( passedt.barrier             == ""        ))) then
                      passedt.highway = "crossing"
@@ -8620,8 +8619,9 @@ function consolidate_lua_03_t( passedt )
 -- After that we're into the long tail of random lifecycle tags, all ignored.
 -- Next; what tags with a crossing tag (but not on their own) 
 -- should we consider?
--- The inclusion of "crossing:markings" and "crossing:signals" here 
--- anticipates the removal of "crossing" following the "approval" of
+-- The inclusion of "crossing:markings" and "crossing:signals" 
+-- (even with a "no" value!) here anticipates the removal of "crossing" 
+-- following the "approval" of
 -- https://wiki.openstreetmap.org/wiki/Proposal:Highway_crossing_cleanup
 -- ----------------------------------------------------------------------------
                      if (((  passedt.crossing              == "unmarked"     )   or 
@@ -8675,8 +8675,7 @@ function consolidate_lua_03_t( passedt )
           ( passedt.crossing_ref == "pegasus"             ) or
           (( passedt["crossing:signals"] ~= nil          ) and
            ( passedt["crossing:signals"] ~= ""           ) and
-           ( passedt["crossing:signals"] ~= "no"         ) and
-           ( passedt["crossing:signals"] ~= "separate"   ))) then
+           ( passedt["crossing:signals"] ~= "no"         ))) then
 -- ----------------------------------------------------------------------------
 -- We've got a signalised crossing, but is there sound or vibration?
 -- ----------------------------------------------------------------------------
@@ -8736,8 +8735,7 @@ function consolidate_lua_03_t( passedt )
                  ( passedt.crossing_ref         == "none"                  )) and
                 (( passedt["crossing:signals"]  == nil                     )  or
                  ( passedt["crossing:signals"]  == ""                      )  or
-                 ( passedt["crossing:signals"]  == "no"                    )  or
-                 ( passedt["crossing:signals"]  == "separate"              )) and
+                 ( passedt["crossing:signals"]  == "no"                    )) and
                 (  passedt["crossing:signed"]   ~= "yes"                    ) and
                 (( passedt.tactile_paving       == nil                     )  or
                  ( passedt.tactile_paving       == ""                      )  or
