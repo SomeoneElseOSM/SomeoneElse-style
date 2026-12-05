@@ -1,6 +1,9 @@
 # Changes made to this rendering
 This page describes changes made in these projects: [SomeoneElse-style](https://github.com/SomeoneElseOSM/SomeoneElse-style), [SomeoneElse-style-legend](https://github.com/SomeoneElseOSM/SomeoneElse-style-legend) and [openstreetmap-carto-AJT](https://github.com/SomeoneElseOSM/openstreetmap-carto-AJT), and visible [on this site](//map.atownsend.org.uk/maps/map/map.html).  Since 2025 this also includes changes to lua code shared between raster and vector processing - hence the notes below about which a particular change applies to.  See [this changelog](https://github.com/SomeoneElseOSM/SomeoneElse-vector-extract/blob/main/resources/changelog_sve01.md) for where changes here affect the vector schema, and also other vector-only ones.
 
+## As yet unreleased
+`barrier` checked when looking at more "potential crossing things".  The data is invalid; likely not a crossing.
+
 ## 04/12/2026
 Following the "approval" of https://wiki.openstreetmap.org/wiki/Proposal:Highway_crossing_cleanup , try and detect crossings where highway=crossing is not used.
 The requires checking against `barrier` as "odd" values are sometimes added to `barrier=kerb` nodes.

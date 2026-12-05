@@ -8539,24 +8539,26 @@ function consolidate_lua_03_t( passedt )
         ( passedt.railway             == ""         ))  and
        (( passedt["disused:railway"]  == nil        )   or
         ( passedt["disused:railway"]  == ""         ))) then
-      if (( passedt.crossing == "traffic_signals"        ) or 
-          ( passedt.crossing == "marked"                 ) or 
-          ( passedt.crossing == "zebra"                  ) or 
-          ( passedt.crossing == "yes"                    ) or
-          ( passedt.crossing == "island"                 ) or
-          ( passedt.crossing == "pelican"                ) or
-          ( passedt.crossing == "pedestrian_signals"     ) or
-          ( passedt.crossing == "controlled"             ) or
-          ( passedt.crossing == "toucan"                 ) or
-          ( passedt.crossing == "traffic_island"         ) or
-          ( passedt.crossing == "traffic_signals;marked" ) or
-          ( passedt.crossing == "zebra;dots"             ) or
-          ( passedt.crossing == "uncontrolled;marked"    ) or
-          ( passedt.crossing == "marked;uncontrolled"    ) or
-          ( passedt.crossing == "puffin"                 ) or
-          ( passedt.crossing == "pegasus"                ) or
-          ( passedt.crossing == "traffic_signals;island" ) or
-          ( passedt.crossing == "tiger"                  )) then
+      if ((( passedt.crossing == "traffic_signals"        )  or 
+           ( passedt.crossing == "marked"                 )  or 
+           ( passedt.crossing == "zebra"                  )  or 
+           ( passedt.crossing == "yes"                    )  or
+           ( passedt.crossing == "island"                 )  or
+           ( passedt.crossing == "pelican"                )  or
+           ( passedt.crossing == "pedestrian_signals"     )  or
+           ( passedt.crossing == "controlled"             )  or
+           ( passedt.crossing == "toucan"                 )  or
+           ( passedt.crossing == "traffic_island"         )  or
+           ( passedt.crossing == "traffic_signals;marked" )  or
+           ( passedt.crossing == "zebra;dots"             )  or
+           ( passedt.crossing == "uncontrolled;marked"    )  or
+           ( passedt.crossing == "marked;uncontrolled"    )  or
+           ( passedt.crossing == "puffin"                 )  or
+           ( passedt.crossing == "pegasus"                )  or
+           ( passedt.crossing == "traffic_signals;island" )  or
+           ( passedt.crossing == "tiger"                  )) and
+          (( passedt.barrier  == nil                      )  or
+           ( passedt.barrier  == ""                       ))) then
          passedt.highway = "crossing"
       else
 -- ----------------------------------------------------------------------------
@@ -8577,16 +8579,20 @@ function consolidate_lua_03_t( passedt )
 -- ----------------------------------------------------------------------------
 -- Next, just one positive value for "crossing:island"
 -- ----------------------------------------------------------------------------
-            if ( passedt["crossing:island"] == "yes" ) then
+            if ((  passedt["crossing:island"] == "yes"  )  and
+                (( passedt.barrier            == nil   )   or
+                 ( passedt.barrier            == ""    ))) then
                passedt.highway = "crossing"
             else
 -- ----------------------------------------------------------------------------
 -- Next, "crossing_ref", in the negative, with "troll" or "irrelevant" values
 -- ----------------------------------------------------------------------------
-               if (( passedt.crossing_ref ~= nil        ) and
-                   ( passedt.crossing_ref ~= ""         ) and
-                   ( passedt.crossing_ref ~= "informal" ) and
-                   ( passedt.crossing_ref ~= "none"     )) then
+               if ((  passedt.crossing_ref ~= nil        )  and
+                   (  passedt.crossing_ref ~= ""         )  and
+                   (  passedt.crossing_ref ~= "informal" )  and
+                   (  passedt.crossing_ref ~= "none"     )  and
+                   (( passedt.barrier      == nil       )   or
+                    ( passedt.barrier      == ""        ))) then
                   passedt.highway = "crossing"
                else
 -- ----------------------------------------------------------------------------
@@ -8618,21 +8624,21 @@ function consolidate_lua_03_t( passedt )
 -- anticipates the removal of "crossing" following the "approval" of
 -- https://wiki.openstreetmap.org/wiki/Proposal:Highway_crossing_cleanup
 -- ----------------------------------------------------------------------------
-                     if (((  passedt.crossing        == "unmarked"     )  or 
-                          (  passedt.crossing        == "uncontrolled" )  or
-                          (((( passedt["crossing:markings"]  ~= nil )     and
-                             ( passedt["crossing:markings"]  ~= ""  ))    or
-                            (( passedt["crossing:signals"]   ~= nil )     and
-                             ( passedt["crossing:signals"]   ~= ""  )))   and
-                           ((  passedt.barrier             == nil    )    or
-                            (  passedt.barrier             == ""     )))) and
-                         ((( passedt.tactile_paving  ~= nil           )   and
-                           ( passedt.tactile_paving  ~= ""            )   and
-                           ( passedt.tactile_paving  ~= "no"          ))  or
-                          (( passedt.traffic_calming ~= nil           )   and
-                           ( passedt.traffic_calming ~= ""            )   and
-                           ( passedt.traffic_calming ~= "no"          )   and
-                           ( passedt.traffic_calming ~= "none"        )))) then
+                     if (((  passedt.crossing              == "unmarked"     )   or 
+                          (  passedt.crossing              == "uncontrolled" )   or
+                          (( passedt["crossing:markings"]  ~= nil           )    and
+                           ( passedt["crossing:markings"]  ~= ""            ))   or
+                          (( passedt["crossing:signals"]   ~= nil           )    and
+                           ( passedt["crossing:signals"]   ~= ""            )))  and
+                         ((  passedt.barrier               == nil            )   or
+                          (  passedt.barrier               == ""             ))  and
+                         ((( passedt.tactile_paving        ~= nil           )    and
+                           ( passedt.tactile_paving        ~= ""            )    and
+                           ( passedt.tactile_paving        ~= "no"          ))   or
+                          (( passedt.traffic_calming       ~= nil           )    and
+                           ( passedt.traffic_calming       ~= ""            )    and
+                           ( passedt.traffic_calming       ~= "no"          )    and
+                           ( passedt.traffic_calming       ~= "none"        )))) then
                         passedt.highway = "crossing"
                      end
                   end
