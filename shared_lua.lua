@@ -13578,6 +13578,14 @@ function consolidate_lua_04_t( passedt )
    end
 
 -- ----------------------------------------------------------------------------
+-- If a bus station is also mapped as a bus stop, shop as a bus station
+-- ----------------------------------------------------------------------------
+   if (( passedt.amenity == "bus_station" )  and
+       ( passedt.highway == "bus_stop"    )) then
+      passedt.highway = nil
+   end
+
+-- ----------------------------------------------------------------------------
 -- Something that is allegedly both a public transport platform and a bus stop
 -- should be processed as the latter.
 -- ----------------------------------------------------------------------------
@@ -13587,10 +13595,11 @@ function consolidate_lua_04_t( passedt )
    end
 
 -- ----------------------------------------------------------------------------
--- Some people tag waste_basket on bus_stop.  We render just bus_stop.
+-- If any other amenity is mapped on a bus stop, We render just the bus_stop.
 -- ----------------------------------------------------------------------------
-   if (( passedt.highway == "bus_stop"     ) and
-       ( passedt.amenity == "waste_basket" )) then
+   if (( passedt.highway == "bus_stop"  ) and
+       ( passedt.amenity ~= nil         ) and
+       ( passedt.amenity ~= ""          )) then
       passedt.amenity = nil
    end
 

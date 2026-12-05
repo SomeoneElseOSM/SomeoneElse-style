@@ -3,6 +3,8 @@ This page describes changes made in these projects: [SomeoneElse-style](https://
 
 ## As yet unreleased
 `barrier` checked when looking at more "potential crossing things".  The data is invalid; likely not a crossing.
+Remove `highway` tag from bus stations to avoid them just being processed as bus stops.
+Remove any `amenity` tags from bus stops to avoid them being processed as something else
 
 ## 04/12/2026
 Following the "approval" of https://wiki.openstreetmap.org/wiki/Proposal:Highway_crossing_cleanup , try and detect crossings where highway=crossing is not used.
