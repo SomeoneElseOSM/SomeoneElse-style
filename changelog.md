@@ -6,6 +6,7 @@ This page describes changes made in these projects: [SomeoneElse-style](https://
 Remove `highway` tag from bus stations to avoid them just being processed as bus stops.
 Remove any `amenity` tags from bus stops to avoid them being processed as something else
 Don't treat `crossing:signals=separate` as a negative value.  It is not intended as such, and UK/IE usage where it was used as such as been removed.
+Suppress some more silly very long walking relation names.
 
 ## 04/12/2026
 Following the "approval" of https://wiki.openstreetmap.org/wiki/Proposal:Highway_crossing_cleanup , try and detect crossings where highway=crossing is not used.

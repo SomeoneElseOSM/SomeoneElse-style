@@ -14195,6 +14195,10 @@ function fix_silly_rwn_names_t( passedt )
           passedt.name = "Cape Wrath Trail"
        end
 
+       if ( string.find( passedt.name, "Cape-Wrath-Trail", 1, true ) == 1 ) then
+          passedt.name = "Cape Wrath Trail"
+       end
+
        if ( string.find( passedt.name, "Capital Ring", 1, true ) == 1 ) then
           passedt.name = "Capital Ring"
        end
@@ -14253,6 +14257,10 @@ function fix_silly_rwn_names_t( passedt )
 
        if ( string.find( passedt.name, "Melford Hall to Lavenham", 1, true ) == 1 ) then
           passedt.name = "Melford Hall to Lavenham"
+       end
+
+       if ( string.find( passedt.name, "Mill Walk", 1, true ) == 1 ) then
+          passedt.name = "Mill Walk"
        end
 
        if ( string.find( passedt.name, "North Sperrins Way", 1, true ) == 1 ) then
