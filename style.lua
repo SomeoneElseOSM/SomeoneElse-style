@@ -627,6 +627,21 @@ function filter_basic_tags_rel (keyvalues, nokeys)
 -- ----------------------------------------------------------------------------
 -- AJT relation-only additions.
 -- ----------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
+-- Suppress where people have mapped public footpaths as relations
+-- ----------------------------------------------------------------------------
+      if ((( keyvalues["designation"] == "public_footpath"           )  or
+           ( keyvalues["designation"] == "public_bridleway"          )  or
+           ( keyvalues["designation"] == "restricted_byway"          )  or
+           ( keyvalues["designation"] == "byway_open_to_all_traffic" )  or
+           ( keyvalues["designation"] == "carriageway"               )  or
+           ( keyvalues["designation"] == "Asserted Public Right of Way as per the Access to the Countryside (NI) Order 1983" )  or
+           ( keyvalues["designation"] == "PROW"                      )) and
+          (  keyvalues["network"]     ~= nil                          ) and
+          (  keyvalues["network"]     ~= ""                           )) then
+         filter = 1
+         return filter, keyvalues
+      end
 
 -- ----------------------------------------------------------------------------
 -- End of AJT relation-only additions.
