@@ -2319,8 +2319,10 @@ function consolidate_lua_03_t( passedt )
 -- ----------------------------------------------------------------------------
 -- Pick up some odd taggings of lime and other kilns
 -- We don't need to check for "historic" being set to something else with
--- man_made=kiln or disused:man_made=kiln, because there aren't any that are
--- not best described as kilns.
+-- "man_made=kiln;disused=yes" or "disused:man_made=kiln", because there aren't
+-- any that are not best described as kilns.
+-- We do have a whitelist of historic values that push man_made=kiln without 
+-- disused into "historic".
 -- ----------------------------------------------------------------------------
    if (((  passedt.man_made            == "kiln"                   )  and
         (  passedt.disused             == "yes"                    )) or
@@ -7121,24 +7123,27 @@ function consolidate_lua_03_t( passedt )
 -- First make sure that we treat historic ones also tagged as man_made 
 -- as historic
 -- ----------------------------------------------------------------------------
-   if (((( passedt["disused:man_made"] == "adit"       )  or
-         ( passedt["disused:man_made"] == "mine"       )  or
-         ( passedt["disused:man_made"] == "mineshaft"  )  or
-         ( passedt["disused:man_made"] == "mine_shaft" )) and
-        (( passedt.man_made            == nil          )  or
-         ( passedt.man_made            == ""           ))) or
-       ((( passedt.man_made    == "adit"               )  or
-         ( passedt.man_made    == "mine"               )  or
-         ( passedt.man_made    == "mineshaft"          )  or
-         ( passedt.man_made    == "mine_shaft"         )) and
-        (( passedt.historic    == "yes"                )  or
-         ( passedt.historic    == "adit"               )  or
-         ( passedt.historic    == "mine"               )  or
-         ( passedt.historic    == "mineshaft"          )  or
-         ( passedt.historic    == "mine_shaft"         )  or
-         ( passedt.historic    == "mine_adit"          )  or
-         ( passedt.historic    == "mine_level"         )  or
-         ( passedt.disused     == "yes"                )))) then
+   if (((( passedt["disused:man_made"] == "adit"        )  or
+         ( passedt["disused:man_made"] == "mine"        )  or
+         ( passedt["disused:man_made"] == "mineshaft"   )  or
+         ( passedt["disused:man_made"] == "mine_shaft"  )) and
+        (( passedt.man_made            == nil           )  or
+         ( passedt.man_made            == ""            ))) or
+       ((( passedt.man_made    == "adit"                )  or
+         ( passedt.man_made    == "mine"                )  or
+         ( passedt.man_made    == "mineshaft"           )  or
+         ( passedt.man_made    == "mine_shaft"          )) and
+        (( passedt.historic    == "yes"                 )  or
+         ( passedt.historic    == "adit"                )  or
+         ( passedt.historic    == "archaeological_site" )  or
+         ( passedt.historic    == "industrial"          )  or
+         ( passedt.historic    == "mine"                )  or
+         ( passedt.historic    == "mineshaft"           )  or
+         ( passedt.historic    == "mine_shaft"          )  or
+         ( passedt.historic    == "mine_adit"           )  or
+         ( passedt.historic    == "mine_level"          )  or
+         ( passedt.historic    == "ruins"               )  or
+         ( passedt.disused     == "yes"                 )))) then
       passedt.historic = "mineshaft"
       passedt.man_made = nil
       passedt["disused:man_made"] = nil
