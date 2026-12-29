@@ -2318,20 +2318,22 @@ function consolidate_lua_03_t( passedt )
 
 -- ----------------------------------------------------------------------------
 -- Pick up some odd taggings of lime and other kilns
+-- We don't need to check for "historic" being set to something else with
+-- man_made=kiln or disused:man_made=kiln, because there aren't any that are
+-- not best described as kilns.
 -- ----------------------------------------------------------------------------
-   if ((((  passedt.man_made            == "kiln"                   )  and
-         (  passedt.disused             == "yes"                    )) or
-        ((  passedt["disused:man_made"] == "kiln"                   )  and
-         (( passedt.man_made            == nil                     )   or
-          ( passedt.man_made            == ""                      )))) and
-       (( passedt.historic              == nil                       )   or
-        ( passedt.historic              == ""                        )   or
-        ( passedt.historic              == "kiln"                    )   or
-        ( passedt.historic              == "lime_kiln"               )   or
-        ( passedt.historic              == "yes"                     )   or
-        ( passedt.historic              == "ruins"                   )   or
-        ( passedt.historic              == "archaeological_site"     )   or
-        ( passedt.historic              == "building"                ))) then
+   if (((  passedt.man_made            == "kiln"                   )  and
+        (  passedt.disused             == "yes"                    )) or
+       ((  passedt["disused:man_made"] == "kiln"                   )  and
+        (( passedt.man_made            == nil                     )   or
+         ( passedt.man_made            == ""                      ))) or
+       ((  passedt.man_made            == "kiln"                   )  and
+        (( passedt.historic            == "industrial"            )   or
+         ( passedt.historic            == "kiln"                  )   or
+         ( passedt.historic            == "lime_kiln"             )   or
+         ( passedt.historic            == "limekiln"              )   or
+         ( passedt.historic            == "ruins"                 )   or
+         ( passedt.historic            == "yes"                   )))) then
       passedt.historic  = "kiln"
       passedt.man_made  = nil
    end
@@ -7599,7 +7601,7 @@ function consolidate_lua_03_t( passedt )
 -- Both kilns and lime kilns are shown with the same distinctive bottle kiln
 -- shape.
 -- ----------------------------------------------------------------------------
-   if (( passedt.historic       == "lime_kiln" ) or
+   if (( passedt.historic          == "lime_kiln" ) or
        ( passedt["ruins:man_made"] == "kiln"      )) then
       passedt.historic       = "kiln"
       passedt["ruins:man_made"] = nil
@@ -7747,25 +7749,28 @@ function consolidate_lua_03_t( passedt )
 -- We're not interested in most of these but do display a historic dot for 
 -- some.
 -- ----------------------------------------------------------------------------
-   if ((  passedt.historic == "industrial"  ) and
-       (( passedt.building == nil          )  or
-        ( passedt.building == ""           )) and
-       (( passedt.man_made == nil          )  or
-        ( passedt.man_made == ""           )) and
-       (( passedt.waterway == nil          )  or
-        ( passedt.waterway == ""           )) and
-       ( passedt.name     ~= nil            ) and
-       ( passedt.name     ~= ""             )) then
-      passedt.historic = "nonspecific"
-      passedt.tourism = nil
+   if ( passedt.historic == "industrial" ) then
+      if ((( passedt.building == nil          )  or
+           ( passedt.building == ""           )) and
+          (( passedt.man_made == nil          )  or
+           ( passedt.man_made == ""           )) and
+          (( passedt.waterway == nil          )  or
+           ( passedt.waterway == ""           )) and
+          ( passedt.name     ~= nil            ) and
+          ( passedt.name     ~= ""             )) then
+         passedt.historic = "nonspecific"
+         passedt.tourism = nil
 
-      if ((( passedt.landuse == nil )  or
-           ( passedt.landuse == ""  )) and
-          (( passedt.leisure == nil )  or
-           ( passedt.leisure == ""  )) and
-          (( passedt.natural == nil )  or
-           ( passedt.natural == ""  ))) then
-         passedt.landuse = "historic"
+         if ((( passedt.landuse == nil )  or
+              ( passedt.landuse == ""  )) and
+             (( passedt.leisure == nil )  or
+              ( passedt.leisure == ""  )) and
+             (( passedt.natural == nil )  or
+              ( passedt.natural == ""  ))) then
+            passedt.landuse = "historic"
+         end
+      else
+         passedt.historic = nil
       end
    end
 
