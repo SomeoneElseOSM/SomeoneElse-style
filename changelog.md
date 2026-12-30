@@ -1,12 +1,12 @@
 # Changes made to this rendering
 This page describes changes made in these projects: [SomeoneElse-style](https://github.com/SomeoneElseOSM/SomeoneElse-style), [SomeoneElse-style-legend](https://github.com/SomeoneElseOSM/SomeoneElse-style-legend) and [openstreetmap-carto-AJT](https://github.com/SomeoneElseOSM/openstreetmap-carto-AJT), and visible [on this site](//map.atownsend.org.uk/maps/map/map.html).  Since 2025 this also includes changes to lua code shared between raster and vector processing - hence the notes below about which a particular change applies to.  See [this changelog](https://github.com/SomeoneElseOSM/SomeoneElse-vector-extract/blob/main/resources/changelog_sve01.md) for where changes here affect the vector schema, and also other vector-only ones.
 
-## As yet unreleased
+## 30/12/2026
 More `man_made=kiln` with a `historic` tag are now detected as historic kilns.
 More `man_made=mine` etc. with a `historic` tag are now detected as historic mineshafts.
 Detect more historic windmills and watermills as such.
 
-## Raster as yet unreleased, vector 09/12/2026
+## Raster 30/12/2026, vector 09/12/2026
 `barrier` checked when looking at more "potential crossing things".  The data is invalid; likely not a crossing.
 Remove `highway` tag from bus stations to avoid them just being processed as bus stops.
 Remove any `amenity` tags from bus stops to avoid them being processed as something else
