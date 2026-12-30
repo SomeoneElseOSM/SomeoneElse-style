@@ -4,6 +4,7 @@ This page describes changes made in these projects: [SomeoneElse-style](https://
 ## As yet unreleased
 More `man_made=kiln` with a `historic` tag are now detected as historic kilns.
 More `man_made=mine` etc. with a `historic` tag are now detected as historic mineshafts.
+Detect more historic windmills and watermills as such.
 
 ## Raster as yet unreleased, vector 09/12/2026
 `barrier` checked when looking at more "potential crossing things".  The data is invalid; likely not a crossing.

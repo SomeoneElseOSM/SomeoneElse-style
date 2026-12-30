@@ -154,6 +154,13 @@ function treat_was_as_disused_t( passedt )
       passedt["disused:shop"] = passedt["closed:shop"]
    end
 
+   if ((  passedt["abandoned:man_made"]  ~= nil  ) and
+       (  passedt["abandoned:man_made"]  ~= ""   ) and
+       (( passedt["disused:man_made"] == nil )  or
+        ( passedt["disused:man_made"] == ""  ))) then
+      passedt["disused:man_made"] = passedt["abandoned:man_made"]
+   end
+
 -- ----------------------------------------------------------------------------
 -- Treat "status=abandoned" as "disused=yes"
 -- ----------------------------------------------------------------------------
@@ -2200,13 +2207,22 @@ function consolidate_lua_03_t( passedt )
 -- historic (but not tagged as such), somewhat operational, and also museums.
 -- We treat them as historic mills.
 -- ----------------------------------------------------------------------------
+   if (( passedt.man_made            == "tower"    ) and
+       ( passedt["disused:man_made"] == "windmill" )) then
+      passedt.man_made = nil
+   end
+
    if (( passedt.man_made == "watermill") or
        ( passedt.man_made == "windmill" )) then
-      if (( passedt.disused              == "yes"      ) or
-          ( passedt["watermill:disused"] == "yes"      ) or
-          ( passedt["windmill:disused"]  == "yes"      ) or
-          ( passedt.tourism              == "museum"   ) or
-          ( passedt.historic             == "building" )) then
+      if ((  passedt.disused              == "yes"      ) or
+          (  passedt["watermill:disused"] == "yes"      ) or
+          (  passedt["windmill:disused"]  == "yes"      ) or
+          (  passedt.tourism              == "museum"   ) or
+          (( passedt.historic             ~= nil       )  and
+           ( passedt.historic             ~= ""        )  and
+           ( passedt.historic             ~= "no"      )) or
+          (  passedt.ruins                == "yes"      ) or
+          (  passedt.building             == "ruins"    )) then
          passedt.historic = passedt.man_made
          passedt.man_made = nil
       else
