@@ -519,6 +519,28 @@ function consolidate_lua_01_t( passedt )
    end
 
 -- ----------------------------------------------------------------------------
+-- Buildings that are not buildings - set as building=no.
+-- We also suppress underground buildings here, but any other tags associated
+-- with those are left, so an underground bunker will still appear as such.
+-- ----------------------------------------------------------------------------
+   if (( passedt.building == "foundations" ) or
+       ( passedt.building == "demolished"  ) or
+       ( passedt.building == "window"      ) or
+       ( passedt.building == "proposed"    ) or
+       ( passedt.building == "sheepfold"   ) or
+       ( passedt.building == "destroyed"   ) or
+       ( passedt.building == "dismantled"  ) or
+       ( passedt.building == "base"        ) or
+       ( passedt.building == "patio"       ) or
+       ( passedt.building == "plot"        ) or
+       ( passedt.building == "razed"       ) or
+       ( passedt.location == "underground" ) or
+       ( passedt.level    == "-1"          ) or
+       ( passedt.level    == "-2"          )) then
+      passedt.building = "no"
+   end
+
+-- ----------------------------------------------------------------------------
 -- Try and do something sensible with disused military
 -- ----------------------------------------------------------------------------
    if (( passedt.landuse == "military" )  and
@@ -1548,7 +1570,6 @@ function consolidate_lua_02_t( passedt )
 -- becoming area ones unexpectedly
 -- ----------------------------------------------------------------------------
    if (((  passedt.natural == "garden"      )   or
-        (  passedt.natural == "plants"      )   or
         (  passedt.natural == "flower_bed"  ))  and
        ((( passedt.landuse == nil          )    or
          ( passedt.landuse == ""           ))   and
@@ -2111,6 +2132,10 @@ function consolidate_lua_03_t( passedt )
    end
 
 -- ----------------------------------------------------------------------------
+-- Before we did any tests with the "building" key we did "Buildings that are 
+-- not buildings - set as building=no." above.  These next sections find 
+-- "almost buildings" such as roofs, ruins etc.
+--
 -- In addition, treat offshore platforms as "almost a building".
 -- ----------------------------------------------------------------------------
    if ((  passedt.man_made == "offshore_platform"     ) and
@@ -2176,28 +2201,6 @@ function consolidate_lua_03_t( passedt )
          (  passedt.tourism          == ""              )))) then
       passedt.building      = "roof"
       passedt["building:type"] = nil
-   end
-
--- ----------------------------------------------------------------------------
--- Buildings that are not buildings - set as building=no.
--- We also suppress underground buildings here, but any other tags associated
--- with those are left, so an underground bunker will still appear as such.
--- ----------------------------------------------------------------------------
-   if (( passedt.building == "foundations" ) or
-       ( passedt.building == "demolished"  ) or
-       ( passedt.building == "window"      ) or
-       ( passedt.building == "proposed"    ) or
-       ( passedt.building == "sheepfold"   ) or
-       ( passedt.building == "destroyed"   ) or
-       ( passedt.building == "dismantled"  ) or
-       ( passedt.building == "base"        ) or
-       ( passedt.building == "patio"       ) or
-       ( passedt.building == "plot"        ) or
-       ( passedt.building == "razed"       ) or
-       ( passedt.location == "underground" ) or
-       ( passedt.level    == "-1"          ) or
-       ( passedt.level    == "-2"          )) then
-      passedt.building = "no"
    end
 
 -- ----------------------------------------------------------------------------
@@ -7819,16 +7822,23 @@ function consolidate_lua_03_t( passedt )
    end
    
 -- ----------------------------------------------------------------------------
--- Buildings that are just tagged with "building=yes; historic=yes; name"
+-- Buildings that are just tagged with "building=something that is not no; 
+-- historic=yes; name"
 -- ----------------------------------------------------------------------------
    if ((  passedt.historic == "yes"                 )  and
-       (  passedt.building == "yes"                 )  and
+       (  passedt.building ~= nil                   )  and
+       (  passedt.building ~= ""                    )  and
+       (  passedt.building ~= "no"                  )  and
        (( passedt.amenity  == nil                  )   or
         ( passedt.amenity  == ""                   ))  and
        (( passedt.man_made == nil                  )   or
         ( passedt.man_made == ""                   ))  and
+       (( passedt.military == nil                  )   or
+        ( passedt.military == ""                   ))  and
        (( passedt.office   == nil                  )   or
         ( passedt.office   == ""                   ))  and
+       (( passedt.shop     == nil                  )   or
+        ( passedt.shop     == ""                   ))  and
        (( passedt.tourism  == nil                  )   or
         ( passedt.tourism  == ""                   )   or
         ( passedt.tourism  == "attraction"         ))  and
@@ -12336,7 +12346,6 @@ function consolidate_lua_04_t( passedt )
        (  passedt.amenity    == "public_building"          ) or
        (  passedt.office     == "administrative"           ) or
        (  passedt.office     == "register"                 ) or
-       (  passedt.amenity    == "register_office"          ) or
        (  passedt.office     == "council"                  ) or
        (  passedt.office     == "drainage_board"           ) or
        (  passedt.office     == "forestry"                 ) or

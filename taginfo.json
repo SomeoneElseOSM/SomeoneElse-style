@@ -1,7 +1,7 @@
 {
   "data_format": 1,
   "data_url": "https://raw.githubusercontent.com/SomeoneElseOSM/SomeoneElse-style/master/taginfo.json",
-  "data_updated": "20261230T175602Z",
+  "data_updated": "20261230T175604Z",
   "project": {
     "name": "SomeoneElse: Rural pedestrian CartoCSS maps",
     "description": "This map style is designed for England and Wales-based rural pedestrians.  It shows public rights of way and long distance paths.",
@@ -364,7 +364,6 @@
     { "key": "amenity", "value": "public_building", "description": "Most offices shown as black dots", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/office_nonspecific.p.16.png" },
     { "key": "amenity", "value": "reception_desk", "description": "Shown as a black 'r'", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/amenity_reception_desk.png" },
     { "key": "amenity", "value": "recycling", "description": "Shown as recycling icon.  Depending on recycling_type, either a centre (with roof) or a bin (without)", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/recycling.p.16.png" },
-    { "key": "amenity", "value": "register_office", "description": "Most offices shown as black dots", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/office_nonspecific.p.16.png" },
     { "key": "amenity", "value": "rental", "description": "Shown as a purple dot ('nonspecific shop')", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/shopping_nonspecific.p.16.png" },
     { "key": "amenity", "value": "research_institute", "description": "Shown as a black dot", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/office_nonspecific.p.16.png" },
     { "key": "amenity", "value": "residential_home", "description": "Shown as a pink dot ('nonspecific health')", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/health_nonspecific.p.16.png" },
@@ -2679,7 +2678,6 @@
     { "key": "natural", "value": "pass", "description": "Treated as a place=locality" },
     { "key": "natural", "value": "peak", "description": "Shown as a brown triangle", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/peak.png" },
     { "key": "natural", "value": "peninsula", "description": "Treated as a synonym of natural=cape, as place=locality" },
-    { "key": "natural", "value": "plants", "description": "Synonym for leisure=garden, if no other appropriate tag." },
     { "key": "natural", "value": "point", "description": "Treated as place=locality" },
     { "key": "natural", "value": "pond", "description": "Treated as natural=water" },
     { "key": "natural", "value": "reef", "description": "Treated as bare_rock pattern on a transparent background" },

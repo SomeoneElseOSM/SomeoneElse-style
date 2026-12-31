@@ -2,8 +2,10 @@
 This page describes changes made in these projects: [SomeoneElse-style](https://github.com/SomeoneElseOSM/SomeoneElse-style), [SomeoneElse-style-legend](https://github.com/SomeoneElseOSM/SomeoneElse-style-legend) and [openstreetmap-carto-AJT](https://github.com/SomeoneElseOSM/openstreetmap-carto-AJT), and visible [on this site](//map.atownsend.org.uk/maps/map/map.html).  Since 2025 this also includes changes to lua code shared between raster and vector processing - hence the notes below about which a particular change applies to.  See [this changelog](https://github.com/SomeoneElseOSM/SomeoneElse-vector-extract/blob/main/resources/changelog_sve01.md) for where changes here affect the vector schema, and also other vector-only ones.
 
 ## As yet unreleased
-Show `building=yes; historic=yes; name` as historic.
+Show `building!=no; historic=yes; name` as historic.
 Show `historic=creamery` as nonspecific historical item.
+Removed `amenity=register_office`; no longer in the data.
+Removed `natural=plants`; no longer in the data.
 
 ## 30/12/2026
 More `man_made=kiln` with a `historic` tag are now detected as historic kilns.
