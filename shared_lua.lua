@@ -7825,7 +7825,8 @@ function consolidate_lua_03_t( passedt )
 -- Buildings that are just tagged with "building=something that is not no; 
 -- historic=yes; name"
 -- ----------------------------------------------------------------------------
-   if ((  passedt.historic == "yes"                 )  and
+   if ((( passedt.historic == "yes"                )   or
+        ( passedt.historic == "school"             ))  and
        (  passedt.building ~= nil                   )  and
        (  passedt.building ~= ""                    )  and
        (  passedt.building ~= "no"                  )  and

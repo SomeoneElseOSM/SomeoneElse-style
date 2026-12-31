@@ -6,6 +6,7 @@ Show `building!=no; historic=yes; name` as historic.
 Show `historic=creamery` as nonspecific historical item.
 Removed `amenity=register_office`; no longer in the data.
 Removed `natural=plants`; no longer in the data.
+Show `building!=no; historic=school; name` as historic.
 
 ## 30/12/2026
 More `man_made=kiln` with a `historic` tag are now detected as historic kilns.
