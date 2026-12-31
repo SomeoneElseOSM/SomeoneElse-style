@@ -1,7 +1,7 @@
 {
   "data_format": 1,
   "data_url": "https://raw.githubusercontent.com/SomeoneElseOSM/SomeoneElse-style/master/taginfo.json",
-  "data_updated": "20261230T175601Z",
+  "data_updated": "20261230T175602Z",
   "project": {
     "name": "SomeoneElse: Rural pedestrian CartoCSS maps",
     "description": "This map style is designed for England and Wales-based rural pedestrians.  It shows public rights of way and long distance paths.",
@@ -1865,6 +1865,7 @@
     { "key": "historic", "value": "citywalls", "description": "Show historic city walls" },
     { "key": "historic", "value": "clochan", "description": "Shown as nonspecific historic item" },
     { "key": "historic", "value": "country_mansion", "description": "Shown as big house" },
+    { "key": "historic", "value": "creamery", "description": "Shown as nonspecific historic item" },
     { "key": "historic", "value": "cross", "description": "Shown as a historic red cross on an altar", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/historic_cross.png" },
     { "key": "historic", "value": "deserted_medieval_village", "description": "Shown as nonspecific historic item" },
     { "key": "historic", "value": "dovecote", "description": "Shown as a dovecote on a pole in historic red", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/historic_dovecote.png" },

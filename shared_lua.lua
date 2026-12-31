@@ -3844,6 +3844,7 @@ function consolidate_lua_03_t( passedt )
         ( passedt.historic  == "city_gate"                 )  or
         ( passedt.historic  == "citywalls"                 )  or
         ( passedt.historic  == "chlochan"                  )  or
+        ( passedt.historic  == "creamery"                  )  or
         ( passedt.historic  == "cross"                     )  or
         ( passedt.historic  == "deserted_medieval_village" )  or
         ( passedt.historic  == "drinking_fountain"         )  or
@@ -7852,6 +7853,7 @@ function consolidate_lua_03_t( passedt )
        (   passedt.historic == "battery"                   ) or
        (   passedt.historic == "bridge_site"               ) or
        (   passedt.historic == "camp"                      ) or
+       (   passedt.historic == "creamery"                  ) or
        (   passedt.historic == "deserted_medieval_village" ) or
        (   passedt.historic == "drinking_fountain"         ) or
        (   passedt.historic == "fortification"             ) or
