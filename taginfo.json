@@ -1,7 +1,7 @@
 {
   "data_format": 1,
   "data_url": "https://raw.githubusercontent.com/SomeoneElseOSM/SomeoneElse-style/master/taginfo.json",
-  "data_updated": "20261230T175605Z",
+  "data_updated": "20261230T175606Z",
   "project": {
     "name": "SomeoneElse: Rural pedestrian CartoCSS maps",
     "description": "This map style is designed for England and Wales-based rural pedestrians.  It shows public rights of way and long distance paths.",
@@ -16,6 +16,7 @@
     { "key": "abandoned:amenity", "value": "pub", "description": "Synonym for 'disused:amenity=pub'.  Shown as a brown beer glass with a black 'X' in it", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/pub_nddddddd.p.16.png" },
     { "key": "abandoned:amenity", "value": "telephone", "description": "Synonym for 'disused:amenity=telephone'.  Former phone boxes that contain something else (e.g. a defibrillator) are shown as both those things", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/boothdefibrillator.png" },
     { "key": "abandoned:man_made", "description": "Detect disused man_made features" },
+    { "key": "abandoned:military", "description": "Detect disused military features" },
     { "key": "abandoned:public_transport", "description": "Detect disused public_transport features" },
     { "key": "abandoned:railway", "description": "Detect former railway stations" },
     { "key": "abandoned:railway", "value": "halt", "description": "Synonym for 'disused:railway=station'.  Former railway stations are shown as nonspecific historical objects", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/historic_nonspecific.p.16.png" },

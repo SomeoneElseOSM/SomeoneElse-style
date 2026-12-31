@@ -161,6 +161,13 @@ function treat_was_as_disused_t( passedt )
       passedt["disused:man_made"] = passedt["abandoned:man_made"]
    end
 
+   if ((  passedt["abandoned:military"]  ~= nil  ) and
+       (  passedt["abandoned:military"]  ~= ""   ) and
+       (( passedt["disused:military"] == nil )  or
+        ( passedt["disused:military"] == ""  ))) then
+      passedt["disused:military"] = passedt["abandoned:military"]
+   end
+
 -- ----------------------------------------------------------------------------
 -- Treat "status=abandoned" as "disused=yes"
 -- ----------------------------------------------------------------------------
