@@ -7818,6 +7818,26 @@ function consolidate_lua_03_t( passedt )
    end
    
 -- ----------------------------------------------------------------------------
+-- Buildings that are just tagged with "building=yes; historic=yes; name"
+-- ----------------------------------------------------------------------------
+   if ((  passedt.historic == "yes"                 )  and
+       (  passedt.building == "yes"                 )  and
+       (( passedt.amenity  == nil                  )   or
+        ( passedt.amenity  == ""                   ))  and
+       (( passedt.man_made == nil                  )   or
+        ( passedt.man_made == ""                   ))  and
+       (( passedt.office   == nil                  )   or
+        ( passedt.office   == ""                   ))  and
+       (( passedt.tourism  == nil                  )   or
+        ( passedt.tourism  == ""                   )   or
+        ( passedt.tourism  == "attraction"         ))  and
+       (  passedt.name     ~= nil                   )  and
+       (  passedt.name     ~= ""                    )) then
+      passedt.historic = "nonspecific"
+      passedt.tourism = nil
+   end
+
+-- ----------------------------------------------------------------------------
 -- The catch-all for most "sensible" historic values that are displayed with
 -- a historic dot regardless of whether they have a name.
 --
