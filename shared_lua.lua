@@ -8753,7 +8753,8 @@ function consolidate_lua_03_t( passedt )
 -- ----------------------------------------------------------------------------
 -- We've got a signalised crossing, but is there sound or vibration?
 -- ----------------------------------------------------------------------------
-         if ( passedt["traffic_signals:sound"] == "yes" ) then
+         if (( passedt["traffic_signals:sound"] == "yes"  )  or
+             ( passedt["traffic_signals:sound"] == "walk" )) then
             if ( passedt["traffic_signals:vibration"] == "yes" ) then
                passedt.highway = "signalised_soundvibration_crossing"
             else
