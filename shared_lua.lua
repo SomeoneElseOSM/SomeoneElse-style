@@ -2380,6 +2380,14 @@ function consolidate_lua_03_t( passedt )
       passedt.archaeological_site = nil
    end
 
+   if ( passedt.historic == "water_well" ) then
+      if ( passedt.man_made == "water_well" ) then
+         passedt.man_made = nil
+      end
+
+      passedt.historic = "well"
+   end
+
 -- ----------------------------------------------------------------------------
 -- Render ruined mills and mines etc. that are not something else as historic.
 -- Items in this list are assumed to be not operational, so the "man_made" 

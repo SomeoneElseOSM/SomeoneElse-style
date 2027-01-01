@@ -8,6 +8,7 @@ Removed `amenity=register_office`; no longer in the data.
 Removed `natural=plants`; no longer in the data.
 Show `building!=no; historic=school; name` as historic.
 Detect `abandoned:military` as `disused:military`.
+Detect `historic=water_well` as `historic=well`.
 
 ## 30/12/2026
 More `man_made=kiln` with a `historic` tag are now detected as historic kilns.

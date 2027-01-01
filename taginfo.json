@@ -1,7 +1,7 @@
 {
   "data_format": 1,
   "data_url": "https://raw.githubusercontent.com/SomeoneElseOSM/SomeoneElse-style/master/taginfo.json",
-  "data_updated": "20261230T175606Z",
+  "data_updated": "20261230T175607Z",
   "project": {
     "name": "SomeoneElse: Rural pedestrian CartoCSS maps",
     "description": "This map style is designed for England and Wales-based rural pedestrians.  It shows public rights of way and long distance paths.",
@@ -1971,6 +1971,7 @@
     { "key": "historic", "value": "village_pump", "description": "Shown as a historic hand-operated water pump" },
     { "key": "historic", "value": "water_pump", "description": "Shown as a historic hand-operated water pump", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/historic_waterpump.png" },
     { "key": "historic", "value": "watermill", "description": "Shown as a historic watermill", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/historic_watermill.png" },
+    { "key": "historic", "value": "water_Well", "description": "Shown as historic well" },
     { "key": "historic", "value": "wayside_chapel", "description": "Shown as a historic church" },
     { "key": "historic", "value": "wayside_cross", "description": "Shown as a historic cross" },
     { "key": "historic", "value": "wayside_shrine", "description": "Shown as nonspecific historic item" },
