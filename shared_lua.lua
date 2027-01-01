@@ -245,7 +245,7 @@ function set_name_left_right_en_t( passedt )
 -- In Ireland it'll just be "name"
 -- Everywhere else it'll be "name:en".
 --
--- However, if a language name is unsert we try and fallback to a 
+-- However, if a language name is unset we try and fallback to a 
 -- "nearby language" first, so GD to GA and vice-versa.
 -- CY falls back to "name" (which will already be one of "name:en", "name:gd" 
 -- or the original "name" tag as described above).
@@ -470,6 +470,10 @@ function suppress_unsigned_road_refs_t( passedt )
               (( passedt["ref:signed"] == "no"  )   or
                ( passedt.unsigned   == "ref" ))) then
              passedt.name       = "(" .. passedt.ref .. ")"
+             passedt["name:cy"] = "(" .. passedt.ref .. ")"
+             passedt["name:en"] = "(" .. passedt.ref .. ")"
+             passedt["name:ga"] = "(" .. passedt.ref .. ")"
+             passedt["name:gd"] = "(" .. passedt.ref .. ")"
              passedt.ref        = nil
              passedt["ref:signed"] = nil
              passedt.unsigned   = nil
@@ -477,22 +481,35 @@ function suppress_unsigned_road_refs_t( passedt )
              if (( passedt.official_ref ~= nil  )  and
                  ( passedt.official_ref ~= ""   )) then
                 passedt.name         = "(" .. passedt.official_ref .. ")"
+                passedt["name:cy"]   = "(" .. passedt.official_ref .. ")"
+                passedt["name:en"]   = "(" .. passedt.official_ref .. ")"
+                passedt["name:ga"]   = "(" .. passedt.official_ref .. ")"
+                passedt["name:gd"]   = "(" .. passedt.official_ref .. ")"
                 passedt.official_ref = nil
              end
           end
        else
           if (( passedt["name:signed"] == "no"   ) or
               ( passedt["name:absent"] == "yes"  ) or
+              ( passedt.noname         == "yes"  ) or
               ( passedt.unsigned       == "yes"  ) or
               ( passedt.unsigned       == "name" )) then
-             passedt.name = "(" .. passedt.name
+             passedt.name       = "(" .. passedt.name
+             passedt["name:cy"] = "(" .. passedt["name:cy"]
+             passedt["name:en"] = "(" .. passedt["name:en"]
+             passedt["name:ga"] = "(" .. passedt["name:ga"]
+             passedt["name:gd"] = "(" .. passedt["name:gd"]
              passedt["name:signed"] = nil
 
              if (( passedt["ref:signed"] == "no"  ) or
                  ( passedt.unsigned      == "ref" )) then
                 if (( passedt.ref ~= nil )  and
                     ( passedt.ref ~= ""  )) then
-                   passedt.name       = passedt.name .. ", " .. passedt.ref
+                   passedt.name       = passedt.name       .. ", " .. passedt.ref
+                   passedt["name:cy"] = passedt["name:cy"] .. ", " .. passedt.ref
+                   passedt["name:en"] = passedt["name:en"] .. ", " .. passedt.ref
+                   passedt["name:ga"] = passedt["name:ga"] .. ", " .. passedt.ref
+                   passedt["name:gs"] = passedt["name:gd"] .. ", " .. passedt.ref
                 end
 
                 passedt.ref           = nil
@@ -501,25 +518,41 @@ function suppress_unsigned_road_refs_t( passedt )
              else
                 if (( passedt.official_ref ~= nil ) and
                     ( passedt.official_ref ~= ""  )) then
-                   passedt.name         = passedt.name .. ", " .. passedt.official_ref
+                   passedt.name         = passedt.name       .. ", " .. passedt.official_ref
+                   passedt["name:cy"]   = passedt["name:cy"] .. ", " .. passedt.official_ref
+                   passedt["name:en"]   = passedt["name:en"] .. ", " .. passedt.official_ref
+                   passedt["name:ga"]   = passedt["name:ga"] .. ", " .. passedt.official_ref
+                   passedt["name:gd"]   = passedt["name:gd"] .. ", " .. passedt.official_ref
                    passedt.official_ref = nil
                 end
              end
 
-             passedt.name = passedt.name .. ")"
+             passedt.name       = passedt.name       .. ")"
+             passedt["name:cy"] = passedt["name:cy"] .. ")"
+             passedt["name:en"] = passedt["name:en"] .. ")"
+             passedt["name:ga"] = passedt["name:ga"] .. ")"
+             passedt["name:gd"] = passedt["name:gd"] .. ")"
           else
              if ((  passedt.ref           ~= nil    ) and
                  (  passedt.ref           ~= ""     ) and
                  (( passedt["ref:signed"] == "no"  ) or
                   ( passedt.unsigned      == "ref" ))) then
-                passedt.name       = passedt.name .. " (" .. passedt.ref .. ")"
+                passedt.name       = passedt.name       .. " (" .. passedt.ref .. ")"
+                passedt["name:cy"] = passedt["name:cy"] .. " (" .. passedt.ref .. ")"
+                passedt["name:en"] = passedt["name:en"] .. " (" .. passedt.ref .. ")"
+                passedt["name:ga"] = passedt["name:ga"] .. " (" .. passedt.ref .. ")"
+                passedt["name:gd"] = passedt["name:gd"] .. " (" .. passedt.ref .. ")"
                 passedt.ref        = nil
                 passedt["ref:signed"] = nil
                 passedt.unsigned   = nil
              else
                 if (( passedt.official_ref ~= nil ) and
                     ( passedt.official_ref ~= ""  )) then
-                   passedt.name         = passedt.name .. " (" .. passedt.official_ref .. ")"
+                   passedt.name         = passedt.name       .. " (" .. passedt.official_ref .. ")"
+                   passedt["name:cy"]   = passedt["name:cy"] .. " (" .. passedt.official_ref .. ")"
+                   passedt["name:en"]   = passedt["name:en"] .. " (" .. passedt.official_ref .. ")"
+                   passedt["name:ga"]   = passedt["name:ga"] .. " (" .. passedt.official_ref .. ")"
+                   passedt["name:gd"]   = passedt["name:gd"] .. " (" .. passedt.official_ref .. ")"
                    passedt.official_ref = nil
                 end
              end
