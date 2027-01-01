@@ -12240,7 +12240,8 @@ function consolidate_lua_04_t( passedt )
         ( passedt.craft   == "sailmaker"               )   or
         ( passedt.craft   == "scaffolder"              )   or
         ( passedt.craft   == "tiler"                   )   or
-        ( passedt.craft   == "watchmaker"              ))) then
+        ( passedt.craft   == "watchmaker"              )   or
+        ( passedt.craft   == "welder"                  ))) then
       passedt.landuse = "unnamedcommercial"
       passedt.office  = "nonspecific"
       passedt.craft   = nil

@@ -13,6 +13,7 @@ Treat `traffic_signals:sound=walk` as a synonym for `yes`.
 Treat `embankment=both_sides`, `embankment=two_sided` and `embankment=right` as a synonym for `yes`.
 The unsigned name and ref handling now changes "name:cy", "name:en", "name:ga" and "name:gd", not just "name".
 If both "name" and "noname=yes" are set assuming that it means that the name is not signed.
+Treat `craft=welder` like other crafts that are handled as "at least a company office".
 
 ## 30/12/2026
 More `man_made=kiln` with a `historic` tag are now detected as historic kilns.

@@ -1,7 +1,7 @@
 {
   "data_format": 1,
   "data_url": "https://raw.githubusercontent.com/SomeoneElseOSM/SomeoneElse-style/master/taginfo.json",
-  "data_updated": "20261230T175612Z",
+  "data_updated": "20261230T175613Z",
   "project": {
     "name": "SomeoneElse: Rural pedestrian CartoCSS maps",
     "description": "This map style is designed for England and Wales-based rural pedestrians.  It shows public rights of way and long distance paths.",
@@ -976,6 +976,7 @@
     { "key": "craft", "value": "tiler", "description": "Shown as office" },
     { "key": "craft", "value": "upholsterer", "description": "Shown as homeware shop" },
     { "key": "craft", "value": "watchmaker", "description": "Shown as office" },
+    { "key": "craft", "value": "welder", "description": "Shown as office" },
     { "key": "craft", "value": "window_construction", "description": "Shown as homeware shop" },
     { "key": "craft", "value": "winery", "description": "Shown as shop=alcohol" },
     { "key": "craft", "value": "yes", "description": "Shown as a purple dot ('nonspecific shop')", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/shopping_nonspecific.p.16.png" },
