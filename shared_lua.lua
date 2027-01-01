@@ -37,7 +37,8 @@ function fix_invalid_layer_values_t( passedt )
        ( passedt.embankment == "levee"         )  or
        ( passedt.embankment == "both"          )  or
        ( passedt.embankment == "both_sides"    )  or
-       ( passedt.embankment == "left"          )) then
+       ( passedt.embankment == "left"          )  or
+       ( passedt.embankment == "right"         )) then
       passedt.embankment = "yes"
    end
 
