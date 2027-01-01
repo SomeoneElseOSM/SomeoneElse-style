@@ -24,9 +24,21 @@
 -- cp /home/${local_filesystem_user}/src/SomeoneElse-style/shared_lua.lua -
 --      /usr/local/share/lua/5.3/
 -- ----------------------------------------------------------------------------
+-- fix_invalid_layer_values_t also consolidates embankment values that we care
+-- about into "yes".
+-- ----------------------------------------------------------------------------
 function fix_invalid_layer_values_t( passedt )
    if ( passedt.layer == "-0.5" ) then
       passedt.layer = "-1"
+   end
+
+   if (( passedt.embankment == "yes"           )  or
+       ( passedt.embankment == "dyke"          )  or
+       ( passedt.embankment == "levee"         )  or
+       ( passedt.embankment == "both"          )  or
+       ( passedt.embankment == "both_sides"    )  or
+       ( passedt.embankment == "left"          )) then
+      passedt.embankment = "yes"
    end
 
    if ((( passedt.bridge     == "yes" )   or
@@ -9379,6 +9391,9 @@ function consolidate_lua_03_t( passedt )
 -- In that case it's passed through to the stylesheet as bridge=levee.
 -- embankment handling is asymmetric for railways currently - it's checked
 -- before we apply the "man_made=levee" tag, but "bridge=levee" is not applied.
+--
+-- Embankment values that we care about have been consolidated to yes 
+-- in fix_invalid_layer_values_t.
 -- ----------------------------------------------------------------------------
    if ((( passedt.barrier    == "flood_bank"    )  or
         ( passedt.barrier    == "bund"          )  or
@@ -9388,10 +9403,6 @@ function consolidate_lua_03_t( passedt )
         ( passedt.man_made   == "dyke"          )  or
         ( passedt.man_made   == "levee"         )  or
         ( passedt.embankment == "yes"           )  or
-        ( passedt.embankment == "dyke"          )  or
-        ( passedt.embankment == "levee"         )  or
-        ( passedt.embankment == "both"          )  or
-        ( passedt.embankment == "left"          )  or
         ( passedt.barrier    == "berm"          )  or
         ( passedt.natural    == "ridge"         )  or
         ( passedt.natural    == "earth_bank"    )  or
@@ -9413,15 +9424,12 @@ function consolidate_lua_03_t( passedt )
 -- ----------------------------------------------------------------------------
 -- Re the "bridge" check below, we've already changed valid ones to "yes"
 -- above.  This sets "bridge=levee" for roads on embankments.
+-- Likewise embankment values, in fix_invalid_layer_values_t.
 -- ----------------------------------------------------------------------------
    if (((  passedt.barrier    == "flood_bank"     )  or
         (  passedt.man_made   == "dyke"           )  or
         (  passedt.man_made   == "levee"          )  or
         (  passedt.embankment == "yes"            )  or
-        (  passedt.embankment == "dyke"           )  or
-        (  passedt.embankment == "levee"          )  or
-        (  passedt.embankment == "both"           )  or
-        (  passedt.embankment == "left"           )  or
         (  passedt.natural    == "ridge"          )  or
         (  passedt.natural    == "arete"          )) and
        ((( passedt.highway    ~= nil             )   and
