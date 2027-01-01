@@ -1,7 +1,7 @@
 {
   "data_format": 1,
   "data_url": "https://raw.githubusercontent.com/SomeoneElseOSM/SomeoneElse-style/master/taginfo.json",
-  "data_updated": "20261230T175613Z",
+  "data_updated": "20261230T175614Z",
   "project": {
     "name": "SomeoneElse: Rural pedestrian CartoCSS maps",
     "description": "This map style is designed for England and Wales-based rural pedestrians.  It shows public rights of way and long distance paths.",
@@ -921,6 +921,7 @@
     { "key": "craft", "value": "clockmaker", "description": "Shown as office" },
     { "key": "craft", "value": "coachbuilder", "description": "Synonym for 'shop=car_repair'.  Shown as a car next to a ramp.", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/shopping_car_repair.p.16.png" },
     { "key": "craft", "value": "cobbler", "description": "Shown as a purple dot ('nonspecific shop')", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/shopping_nonspecific.p.16.png" },
+    { "key": "craft", "value": "coffee_roaster", "description": "Shown as a purple dot ('nonspecific shop')", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/shopping_nonspecific.p.16.png" },
     { "key": "craft", "value": "confectionery", "description": "Shown as office" },
     { "key": "craft", "value": "counsellor", "description": "Shown as a pink dot ('nonspecific health')", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/health_nonspecific.p.16.png" },
     { "key": "craft", "value": "decorator", "description": "Shown as furniture shop" },
@@ -3389,7 +3390,7 @@
     { "key": "shop", "value": "chandler", "description": "Shown as a purple dot ('nonspecific shop')", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/shopping_nonspecific.p.16.png" },
     { "key": "shop", "value": "chandlery", "description": "Shown as a purple dot ('nonspecific shop')", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/shopping_nonspecific.p.16.png" },
     { "key": "shop", "value": "charity", "description": "Shown as something being put in to a purple receptacle", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/shop_charity.p.16.png" },
-    { "key": "shop", "value": "cheese", "description": "Various shops shown" },
+    { "key": "shop", "value": "cheese", "description": "Shown as a purple dot ('nonspecific shop')", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/shopping_nonspecific.p.16.png" },
     { "key": "shop", "value": "cheese;wine", "description": "Various shops shown" },
     { "key": "shop", "value": "chemist", "description": "Synonym for 'shop=beauty'.  Shown as an eye with lashes", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/shop_beauty.p.16.png" },
     { "key": "shop", "value": "childrens", "description": "Shown as a purple dot ('nonspecific shop')", "icon_url": "https://raw.githubusercontent.com/SomeoneElseOSM/openstreetmap-carto-AJT/master/symbols/shopping_nonspecific.p.16.png" },

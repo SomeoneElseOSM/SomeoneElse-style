@@ -3501,6 +3501,21 @@ function consolidate_lua_03_t( passedt )
    end
 
 -- ----------------------------------------------------------------------------
+-- Make sure that coffee roasters are not something else, and then send them 
+-- through as a generic single food item shop like "cheese"
+-- ----------------------------------------------------------------------------
+   if ((( passedt.amenity == nil                       )   or
+        ( passedt.amenity == ""                        ))  and
+       (( passedt.shop    == nil                       )   or
+        ( passedt.shop    == ""                        ))  and
+       (( passedt.tourism == nil                       )   or
+        ( passedt.tourism == ""                        ))  and
+       (  passedt.craft   == "coffee_roaster"           )) then
+      passedt.shop = "shopnonspecific"
+      passedt.craft = nil
+   end
+
+-- ----------------------------------------------------------------------------
 -- Various single food item and other food shops
 -- Unnamed egg honesty boxes have been dealt with above.
 -- ----------------------------------------------------------------------------
